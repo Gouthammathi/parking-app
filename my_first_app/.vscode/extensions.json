@@ -1,0 +1,15 @@
+{
+  "recommendations": [
+    "dart-code.flutter",
+    "dart-code.dart-code",
+    "nash.awesome-flutter-snippets",
+    "alexisvt.flutter-snippets",
+    "jeroen-meijer.pubspec-assist",
+    "usernamehw.errorlens",
+    "esbenp.prettier-vscode",
+    "streetsidesoftware.code-spell-checker",
+    "formulahendry.auto-rename-tag",
+    "gruntfuggly.todo-tree"
+  ]
+}
+
