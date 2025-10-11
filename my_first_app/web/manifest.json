@@ -1,13 +1,14 @@
 {
-    "name": "my_first_app",
-    "short_name": "my_first_app",
+    "name": "Park Station",
+    "short_name": "Park Station",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "My first Flutter mobile application",
+    "background_color": "#000000",
+    "theme_color": "#FFBB1A",
+    "description": "Park Station - Smart Parking Management",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
+    "gcm_sender_id": "103953800507",
     "icons": [
         {
             "src": "icons/Icon-192.png",

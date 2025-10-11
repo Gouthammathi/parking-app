@@ -29,10 +29,39 @@
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>my_first_app</title>
+  <title>Park Station</title>
   <link rel="manifest" href="manifest.json">
+
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-messaging-compat.js"></script>
+
+  <style>
+    /* reCAPTCHA container styling */
+    #recaptcha-container {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 9999;
+      background: rgba(0, 0, 0, 0.8);
+      padding: 20px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Hide when empty */
+    #recaptcha-container:empty {
+      display: none;
+    }
+  </style>
 </head>
 <body>
+  <!-- reCAPTCHA container for phone auth -->
+  <div id="recaptcha-container"></div>
+  
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

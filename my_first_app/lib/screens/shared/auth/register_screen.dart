@@ -60,14 +60,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
               children: [
                 // Title
                 Text(
-                  'Create Account',
+                  'Become a Vendor',
                   style: Theme.of(context).textTheme.displaySmall,
                 ),
                 
                 SizedBox(height: 8),
                 
                 Text(
-                  'Sign up to get started',
+                  'Start earning from your parking spaces',
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                     color: AppColors.textSecondary,
                   ),

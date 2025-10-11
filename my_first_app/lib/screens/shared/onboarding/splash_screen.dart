@@ -29,34 +29,17 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.primary,
+      backgroundColor: AppColors.background, // Pure black background
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            // TODO: Replace with your logo
-            Icon(
-              Icons.local_parking,
-              size: 120,
-              color: AppColors.textWhite,
-            ),
-            SizedBox(height: 24),
-            Text(
-              AppConstants.appName,
-              style: Theme.of(context).textTheme.displayMedium?.copyWith(
-                color: AppColors.textWhite,
-              ),
-            ),
-            SizedBox(height: 8),
-            Text(
-              'Find Your Perfect Parking Spot',
-              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                color: AppColors.textWhite.withOpacity(0.9),
-              ),
-            ),
-            SizedBox(height: 48),
-            CircularProgressIndicator(
-              color: AppColors.textWhite,
+            // Logo image
+            Image.asset(
+              'assets/images/logo.png',
+              width: 200,
+              height: 120,
+              fit: BoxFit.contain,
             ),
           ],
         ),

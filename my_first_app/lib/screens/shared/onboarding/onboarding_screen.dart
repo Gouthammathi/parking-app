@@ -13,19 +13,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   final List<OnboardingPage> _pages = [
     OnboardingPage(
-      title: 'Find Parking Easily',
-      description: 'Discover available parking spots near you with real-time availability',
-      icon: Icons.search,
+      title: 'WELCOME TO PARK STATION VENDOR',
+      description: 'Earn More By Listing Your Parking, Services, Or Accessories Today.',
+      imagePath: 'assets/images/onboarding1.png', // Parking lot image
     ),
     OnboardingPage(
-      title: 'Book in Advance',
-      description: 'Reserve your parking spot ahead of time and save money',
-      icon: Icons.calendar_today,
+      title: 'LIST PARKING, REPAIRS, PARTS & MORE.',
+      description: 'Whether You Own A Garage, A Tow Truck, Or Sell Parts - We\'ve Got You.',
+      imagePath: 'assets/images/onboarding2.png', // Car interior image
     ),
     OnboardingPage(
-      title: 'Secure Payment',
-      description: 'Pay securely through the app with multiple payment options',
-      icon: Icons.payment,
+      title: 'TRACK EARNINGS & GROW CONFIDENTLY.',
+      description: 'Track Earnings, Withdraw Anytime, And Get Help Whenever Needed.',
+      imagePath: 'assets/images/onboarding3.jpg', // Tow truck image
     ),
   ];
 
@@ -71,26 +71,32 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             
             SizedBox(height: 32),
             
-            // Next/Get Started button
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 24),
-              child: SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: () {
-                    if (_currentPage == _pages.length - 1) {
-                      context.go('/login');
-                    } else {
-                      _pageController.nextPage(
-                        duration: Duration(milliseconds: 300),
-                        curve: Curves.easeInOut,
-                      );
-                    }
-                  },
-                  child: Text(
+            // Circular Next/Get Started button
+            Center(
+              child: GestureDetector(
+                onTap: () {
+                  if (_currentPage == _pages.length - 1) {
+                    context.go('/login');
+                  } else {
+                    _pageController.nextPage(
+                      duration: Duration(milliseconds: 300),
+                      curve: Curves.easeInOut,
+                    );
+                  }
+                },
+                child: Container(
+                  width: 60,
+                  height: 60,
+                  decoration: BoxDecoration(
+                    color: AppColors.primary,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
                     _currentPage == _pages.length - 1
-                        ? 'Get Started'
-                        : 'Next',
+                        ? Icons.check
+                        : Icons.arrow_forward,
+                    color: Colors.black,
+                    size: 30,
                   ),
                 ),
               ),
@@ -104,29 +110,74 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   Widget _buildPage(OnboardingPage page) {
-    return Padding(
-      padding: EdgeInsets.all(40),
+    return Container(
+      width: double.infinity,
+      height: double.infinity,
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(
-            page.icon,
-            size: 120,
-            color: AppColors.primary,
-          ),
-          SizedBox(height: 48),
-          Text(
-            page.title,
-            style: Theme.of(context).textTheme.displaySmall,
-            textAlign: TextAlign.center,
-          ),
-          SizedBox(height: 16),
-          Text(
-            page.description,
-            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-              color: AppColors.textSecondary,
+          // Image section with specific dimensions - no curved edges
+          Container(
+            width: 375,
+            height: 207,
+            margin: EdgeInsets.only(top: 150),
+            child: Image.asset(
+              page.imagePath,
+              width: 375,
+              height: 207,
+              fit: BoxFit.cover,
+              opacity: AlwaysStoppedAnimation(1.0),
+              errorBuilder: (context, error, stackTrace) {
+                // Fallback to icon if image not found
+                return Container(
+                  color: AppColors.surface,
+                  child: Center(
+                    child: Icon(
+                      page.imagePath.contains('onboarding1') ? Icons.local_parking :
+                      page.imagePath.contains('onboarding2') ? Icons.directions_car :
+                      Icons.local_shipping,
+                      size: 120,
+                      color: AppColors.primary,
+                    ),
+                  ),
+                );
+              },
             ),
-            textAlign: TextAlign.center,
+          ),
+          // Content section
+          Expanded(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 40, vertical: 20),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    page.title,
+                    style: TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,
+                      color: Color(0xFFFFBB1A), // Golden yellow #FFBB1A
+                      letterSpacing: 1,
+                    ),
+                    textAlign: TextAlign.center,
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  SizedBox(height: 16),
+                  Text(
+                    page.description,
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: AppColors.textSecondary,
+                      height: 1.4,
+                    ),
+                    textAlign: TextAlign.center,
+                    maxLines: 4,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
+              ),
+            ),
           ),
         ],
       ),
@@ -149,12 +200,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 class OnboardingPage {
   final String title;
   final String description;
-  final IconData icon;
+  final String imagePath;
 
   OnboardingPage({
     required this.title,
     required this.description,
-    required this.icon,
+    required this.imagePath,
   });
 }
 

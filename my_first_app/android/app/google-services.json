@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "508937073105",
+    "project_id": "parkstation-c5b8d",
+    "storage_bucket": "parkstation-c5b8d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:508937073105:android:2523e5b2205e03ce5bb0f0",
+        "android_client_info": {
+          "package_name": "com.example.my_first_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyACGb-JFm_7ke6TiK5fAtDDuLMoBREwx-s"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -96,6 +96,7 @@ class _VendorBookingCard extends StatelessWidget {
         padding: EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
           children: [
             // Header
             Row(
@@ -104,6 +105,7 @@ class _VendorBookingCard extends StatelessWidget {
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
                         customerName,
@@ -137,21 +139,34 @@ class _VendorBookingCard extends StatelessWidget {
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(
                           spotName,
                           style: Theme.of(context).textTheme.titleSmall,
                         ),
                         SizedBox(height: 4),
-                        Row(
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 4,
+                          crossAxisAlignment: WrapCrossAlignment.center,
                           children: [
-                            Icon(Icons.calendar_today, size: 14, color: AppColors.textSecondary),
-                            SizedBox(width: 4),
-                            Text(date, style: Theme.of(context).textTheme.bodySmall),
-                            SizedBox(width: 12),
-                            Icon(Icons.access_time, size: 14, color: AppColors.textSecondary),
-                            SizedBox(width: 4),
-                            Text(time, style: Theme.of(context).textTheme.bodySmall),
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(Icons.calendar_today, size: 14, color: AppColors.textSecondary),
+                                SizedBox(width: 4),
+                                Text(date, style: Theme.of(context).textTheme.bodySmall),
+                              ],
+                            ),
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(Icons.access_time, size: 14, color: AppColors.textSecondary),
+                                SizedBox(width: 4),
+                                Text(time, style: Theme.of(context).textTheme.bodySmall),
+                              ],
+                            ),
                           ],
                         ),
                       ],
@@ -166,27 +181,36 @@ class _VendorBookingCard extends StatelessWidget {
             // Footer
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Earning',
-                      style: Theme.of(context).textTheme.bodySmall,
-                    ),
-                    Text(
-                      price,
-                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        color: AppColors.primary,
-                        fontWeight: FontWeight.bold,
+                Flexible(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        'Earning',
+                        style: Theme.of(context).textTheme.bodySmall,
                       ),
-                    ),
-                  ],
+                      Text(
+                        price,
+                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                          color: AppColors.primary,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
                 if (status == 'active')
-                  OutlinedButton(
-                    onPressed: () {},
-                    child: Text('Contact Customer'),
+                  Flexible(
+                    child: OutlinedButton(
+                      onPressed: () {},
+                      style: OutlinedButton.styleFrom(
+                        padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                      ),
+                      child: Text('Contact', maxLines: 1),
+                    ),
                   ),
               ],
             ),

@@ -2,24 +2,32 @@ import 'package:go_router/go_router.dart';
 import '../screens/shared/onboarding/splash_screen.dart';
 import '../screens/shared/onboarding/onboarding_screen.dart';
 import '../screens/shared/auth/login_screen.dart';
+import '../screens/shared/auth/email_login_screen.dart';
 import '../screens/shared/auth/register_screen.dart';
-
-// User screens
-import '../screens/user/main_screens/main_navigation_screen.dart';
-import '../screens/user/parking/parking_list_screen.dart';
-import '../screens/user/parking/parking_detail_screen.dart';
-import '../screens/user/booking/booking_screen.dart';
-import '../screens/user/booking/my_bookings_screen.dart';
+import '../screens/shared/auth/verify_otp_screen.dart';
 
 // Vendor screens
 import '../screens/vendor/vendor_main_navigation.dart';
 import '../screens/vendor/dashboard/vendor_dashboard_screen.dart';
 import '../screens/vendor/spots/manage_spots_screen.dart';
-import '../screens/vendor/bookings/vendor_bookings_screen.dart';
+import '../screens/vendor/bookings/todays_bookings_screen.dart';
+import '../screens/vendor/bookings/booking_details_screen.dart';
+import '../screens/vendor/bookings/no_bookings_screen.dart';
+
+// Vendor Registration screens
+import '../screens/vendor/registration/vendor_registration_screen.dart';
+import '../screens/vendor/registration/parking_space_details_screen.dart';
+import '../screens/vendor/registration/review_service_screen.dart';
+import '../models/vendor_registration.dart';
+
+// Vendor Verification screens
+import '../screens/vendor/verification/verification_pending_screen.dart';
+import '../screens/vendor/verification/verification_success_screen.dart';
 
 // Shared screens
 import '../screens/shared/profile/profile_screen.dart';
 import '../screens/shared/profile/settings_screen.dart';
+import '../screens/shared/notifications/notification_test_screen.dart';
 
 class AppRouter {
   static final GoRouter router = GoRouter(
@@ -36,7 +44,7 @@ class AppRouter {
         name: 'onboarding',
         builder: (context, state) => OnboardingScreen(),
       ),
-      
+
       // Authentication
       GoRoute(
         path: '/login',
@@ -44,75 +52,100 @@ class AppRouter {
         builder: (context, state) => LoginScreen(),
       ),
       GoRoute(
+        path: '/email-login',
+        name: 'email-login',
+        builder: (context, state) => EmailLoginScreen(),
+      ),
+      GoRoute(
         path: '/register',
         name: 'register',
         builder: (context, state) => RegisterScreen(),
       ),
-      
-      // Role Selection (optional - can be added later)
-      // GoRoute(
-      //   path: '/select-role',
-      //   name: 'select-role',
-      //   builder: (context, state) => RoleSelectionScreen(),
-      // ),
-      
-      
-      // ========== USER APP ROUTES ==========
+
+      // Vendor Registration Flow
+      GoRoute(
+        path: '/vendor/register',
+        name: 'vendor-register',
+        builder: (context, state) => VendorRegistrationScreen(),
+      ),
+      GoRoute(
+        path: '/vendor/parking-details',
+        name: 'vendor-parking-details',
+        builder: (context, state) {
+          final registrationData = state.extra as VendorRegistrationData;
+          return ParkingSpaceDetailsScreen(registrationData: registrationData);
+        },
+      ),
+      GoRoute(
+        path: '/vendor/review-service',
+        name: 'vendor-review-service',
+        builder: (context, state) {
+          final registrationData = state.extra as VendorRegistrationData;
+          return ReviewServiceScreen(registrationData: registrationData);
+        },
+      ),
+
+      // Vendor Verification Flow
+      GoRoute(
+        path: '/vendor/verification-pending',
+        name: 'vendor-verification-pending',
+        builder: (context, state) => VerificationPendingScreen(),
+      ),
+      GoRoute(
+        path: '/vendor/verification-success',
+        name: 'vendor-verification-success',
+        builder: (context, state) => VerificationSuccessScreen(),
+      ),
+
+      // OTP Verification
+      GoRoute(
+        path: '/verify-otp',
+        name: 'verify-otp',
+        builder: (context, state) {
+          final phoneNumber =
+              state.uri.queryParameters['phone'] ?? '+91 XXXXXX';
+          final verificationId =
+              state.uri.queryParameters['verificationId'] ?? '';
+          return VerifyOtpScreen(phoneNumber: phoneNumber);
+        },
+      ),
+
+      // ========== VENDOR APP ROUTES ==========
       GoRoute(
         path: '/home',
         name: 'home',
-        builder: (context, state) => MainNavigationScreen(),
+        builder: (context, state) => VendorMainNavigation(),
       ),
-      
-      // Parking
-      GoRoute(
-        path: '/parking-list',
-        name: 'parking-list',
-        builder: (context, state) => ParkingListScreen(),
-      ),
-      GoRoute(
-        path: '/parking-detail/:id',
-        name: 'parking-detail',
-        builder: (context, state) {
-          final id = state.pathParameters['id']!;
-          return ParkingDetailScreen(parkingId: id);
-        },
-      ),
-      
-      // Booking
-      GoRoute(
-        path: '/booking',
-        name: 'booking',
-        builder: (context, state) => BookingScreen(),
-      ),
-      GoRoute(
-        path: '/my-bookings',
-        name: 'my-bookings',
-        builder: (context, state) => MyBookingsScreen(),
-      ),
-      
-      // User Profile
-      GoRoute(
-        path: '/profile',
-        name: 'profile',
-        builder: (context, state) => ProfileScreen(isVendor: false),
-      ),
-      
-      
-      // ========== VENDOR APP ROUTES ==========
       GoRoute(
         path: '/vendor',
         name: 'vendor-home',
         builder: (context, state) => VendorMainNavigation(),
       ),
-      
+
       // Vendor Dashboard
       GoRoute(
         path: '/vendor/dashboard',
         name: 'vendor-dashboard',
-        builder: (context, state) => VendorDashboardScreen(),
+        builder: (context, state) => VendorMainNavigation(initialIndex: 0),
       ),
-      
+
+      // Vendor Bookings
+      GoRoute(
+        path: '/vendor/bookings',
+        name: 'vendor-bookings',
+        builder: (context, state) => VendorMainNavigation(initialIndex: 1),
+      ),
+      GoRoute(
+        path: '/vendor/bookings/details',
+        name: 'vendor-booking-details',
+        builder: (context, state) => BookingDetailsScreen(),
+      ),
+      GoRoute(
+        path: '/vendor/bookings/no-bookings',
+        name: 'vendor-no-bookings',
+        builder: (context, state) => NoBookingsScreen(),
+      ),
+
       // Vendor Spots Management
       GoRoute(
         path: '/vendor/spots',
@@ -136,14 +169,7 @@ class AppRouter {
           return ManageSpotsScreen(); // Placeholder
         },
       ),
-      
-      // Vendor Bookings
-      GoRoute(
-        path: '/vendor/bookings',
-        name: 'vendor-bookings',
-        builder: (context, state) => VendorBookingsScreen(),
-      ),
-      
+
       // Vendor Earnings/Reports
       GoRoute(
         path: '/vendor/earnings',
@@ -169,26 +195,32 @@ class AppRouter {
           return VendorDashboardScreen(); // Placeholder
         },
       ),
-      
+
       // Vendor Profile
       GoRoute(
         path: '/vendor/profile',
         name: 'vendor-profile',
         builder: (context, state) => ProfileScreen(isVendor: true),
       ),
-      
-      
+      GoRoute(
+        path: '/profile',
+        name: 'profile',
+        builder: (context, state) => ProfileScreen(isVendor: true),
+      ),
+
       // ========== SHARED SETTINGS ==========
       GoRoute(
         path: '/settings',
         name: 'settings',
         builder: (context, state) => SettingsScreen(),
       ),
+
+      // Notifications
+      GoRoute(
+        path: '/notifications',
+        name: 'notifications',
+        builder: (context, state) => NotificationTestScreen(),
+      ),
     ],
   );
-  
-  // Helper methods for role-based navigation
-  static String getInitialRouteForRole(bool isVendor) {
-    return isVendor ? '/vendor' : '/home';
-  }
 }
